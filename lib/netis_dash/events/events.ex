@@ -1,0 +1,37 @@
+defmodule NetisDash.Events do
+  @moduledoc "Events Context — event queries and batch insert."
+
+  import Ecto.Query
+  alias NetisDash.Repo
+  alias NetisDash.Events.Event
+
+  def list_recent(limit, opts \\ []) do
+    severity = Keyword.get(opts, :severity)
+
+    Event
+    |> maybe_filter_severity(severity)
+    |> order_by([e], desc: e.occurred_at)
+    |> limit(^limit)
+    |> preload(:device)
+    |> Repo.all()
+  end
+
+  def insert_batch(events_attrs) when is_list(events_attrs) do
+    now = NaiveDateTime.utc_now() |> NaiveDateTime.truncate(:second)
+
+    entries =
+      Enum.map(events_attrs, fn attrs ->
+        attrs
+        |> Map.put(:inserted_at, now)
+        |> Map.put(:updated_at, now)
+      end)
+
+    {count, _} = Repo.insert_all(Event, entries)
+    {:ok, count}
+  end
+
+  defp maybe_filter_severity(query, nil), do: query
+  defp maybe_filter_severity(query, severity) do
+    where(query, [e], e.severity == ^severity)
+  end
+end
