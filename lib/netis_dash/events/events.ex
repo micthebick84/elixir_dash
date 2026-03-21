@@ -24,11 +24,16 @@ defmodule NetisDash.Events do
         attrs
         |> Map.put(:inserted_at, now)
         |> Map.put(:updated_at, now)
+        |> Map.update(:occurred_at, now, &ensure_usec/1)
       end)
 
     {count, _} = Repo.insert_all(Event, entries)
     {:ok, count}
   end
+
+  defp ensure_usec(%DateTime{} = dt), do: DateTime.truncate(dt, :microsecond)
+  defp ensure_usec(%NaiveDateTime{} = dt), do: NaiveDateTime.truncate(dt, :microsecond)
+  defp ensure_usec(other), do: other
 
   defp maybe_filter_severity(query, nil), do: query
   defp maybe_filter_severity(query, severity) do
