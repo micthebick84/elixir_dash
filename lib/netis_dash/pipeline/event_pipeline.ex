@@ -5,17 +5,33 @@ defmodule NetisDash.Pipeline.EventPipeline do
   alias NetisDash.Events.EventProcessor
   alias NetisDash.Events
 
+  defp parse_amqp_uri(uri) do
+    case :amqp_uri.parse(to_charlist(uri)) do
+      {:ok, {:amqp_params_network, user, pass, vhost, host, port, _, _, _, _, _, _, _, _}} ->
+        [
+          username: to_string(user),
+          password: to_string(pass),
+          virtual_host: to_string(vhost),
+          host: to_string(host),
+          port: port
+        ]
+      _ ->
+        [host: "localhost", port: 5672, username: "guest", password: "guest"]
+    end
+  end
+
   def start_link(_opts) do
     config = Application.get_env(:netis_dash, __MODULE__, [])
     rabbitmq_url = Keyword.get(config, :rabbitmq_url, "amqp://guest:guest@localhost:5672")
     queue = Keyword.get(config, :queue, "dash.events")
+    connection_opts = parse_amqp_uri(rabbitmq_url)
 
     Broadway.start_link(__MODULE__,
       name: __MODULE__,
       producer: [
         module: {BroadwayRabbitMQ.Producer,
           queue: queue,
-          connection: [uri: rabbitmq_url],
+          connection: connection_opts,
           declare: [durable: true],
           on_failure: :reject
         },
