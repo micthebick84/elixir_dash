@@ -10,6 +10,7 @@ defmodule NetisDash.Application do
     children = [
       NetisDashWeb.Telemetry,
       NetisDash.Repo,
+      NetisDash.Cache.Redis,
       {DNSCluster, query: Application.get_env(:netis_dash, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: NetisDash.PubSub},
       # Start a worker by calling: NetisDash.Worker.start_link(arg)

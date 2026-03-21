@@ -7,8 +7,9 @@ import Config
 # Run `mix help test` for more information.
 config :netis_dash, NetisDash.Repo,
   username: "root",
-  password: "",
-  hostname: "localhost",
+  password: "dev123",
+  hostname: "127.0.0.1",
+  port: 3307,
   database: "netis_dash_test#{System.get_env("MIX_TEST_PARTITION")}",
   pool: Ecto.Adapters.SQL.Sandbox,
   pool_size: System.schedulers_online() * 2
