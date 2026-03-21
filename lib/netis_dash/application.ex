@@ -13,8 +13,7 @@ defmodule NetisDash.Application do
       NetisDash.Cache.Redis,
       {DNSCluster, query: Application.get_env(:netis_dash, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: NetisDash.PubSub},
-      # Start a worker by calling: NetisDash.Worker.start_link(arg)
-      # {NetisDash.Worker, arg},
+      NetisDash.Pipeline.EventPipeline,
       # Start to serve requests, typically the last entry
       NetisDashWeb.Endpoint
     ]
