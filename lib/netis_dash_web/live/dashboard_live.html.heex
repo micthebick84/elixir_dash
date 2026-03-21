@@ -1,0 +1,26 @@
+<div class="stat-cards">
+  <.stat_card label="전체 장비" value={@summary.total} variant="default" />
+  <.stat_card label="정상" value={@summary.normal} variant="success" />
+  <.stat_card label="경고" value={@summary.warning} variant="warning" />
+  <.stat_card label="장애" value={@summary.critical + Map.get(@summary, :down, 0)} variant="danger" />
+</div>
+
+<div class="grid-3">
+  <.top_n_table title="CPU Top 10" rows={@top_cpu} value_key={:cpu_usage} />
+  <.top_n_table title="Memory Top 10" rows={@top_memory} value_key={:memory_usage} />
+  <.top_n_table title="Traffic Top 10" rows={@top_traffic} value_key={:traffic_in} />
+</div>
+
+<div style="padding:0 16px 16px;">
+  <div class="top-n-panel">
+    <div class="top-n-header">
+      <h3>최근 이벤트</h3>
+      <.link navigate={~p"/events"} style="color:var(--accent);font-size:11px;text-decoration:none;">
+        전체보기 →
+      </.link>
+    </div>
+    <div :for={event <- @recent_events}>
+      <.event_row event={event} />
+    </div>
+  </div>
+</div>

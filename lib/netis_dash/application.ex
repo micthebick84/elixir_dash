@@ -7,16 +7,26 @@ defmodule NetisDash.Application do
 
   @impl true
   def start(_type, _args) do
-    children = [
+    pipeline_config = Application.get_env(:netis_dash, NetisDash.Pipeline.EventPipeline, [])
+    pipeline_enabled = Keyword.get(pipeline_config, :enabled, true)
+
+    base_children = [
       NetisDashWeb.Telemetry,
       NetisDash.Repo,
       NetisDash.Cache.Redis,
       {DNSCluster, query: Application.get_env(:netis_dash, :dns_cluster_query) || :ignore},
-      {Phoenix.PubSub, name: NetisDash.PubSub},
-      NetisDash.Pipeline.EventPipeline,
-      # Start to serve requests, typically the last entry
-      NetisDashWeb.Endpoint
+      {Phoenix.PubSub, name: NetisDash.PubSub}
     ]
+
+    pipeline_child = if pipeline_enabled, do: [NetisDash.Pipeline.EventPipeline], else: []
+
+    children =
+      base_children ++
+      pipeline_child ++
+      [
+        # Start to serve requests, typically the last entry
+        NetisDashWeb.Endpoint
+      ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
     # for other strategies and supported options
