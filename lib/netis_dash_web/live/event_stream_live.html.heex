@@ -1,0 +1,31 @@
+<div class="filter-bar">
+  <div style="display:flex;gap:4px;">
+    <button phx-click="filter_severity" phx-value-severity="critical"
+            class={"filter-btn #{if @severity_filter == "critical", do: "active"}"}>
+      CRITICAL
+    </button>
+    <button phx-click="filter_severity" phx-value-severity="warning"
+            class={"filter-btn #{if @severity_filter == "warning", do: "active"}"}>
+      WARNING
+    </button>
+    <button phx-click="filter_severity" phx-value-severity="info"
+            class={"filter-btn #{if @severity_filter == "info", do: "active"}"}>
+      INFO
+    </button>
+  </div>
+  <form phx-change="search" style="flex:1;display:flex;">
+    <input name="query" value={@search_query} class="search-input"
+           placeholder="장비명, IP, 이벤트 검색..." phx-debounce="300" />
+  </form>
+  <span style="color:var(--success);font-size:12px;">● 실시간 수신 중</span>
+</div>
+
+<div style="padding:8px 16px;">
+  <div :for={event <- filtered_events(@events, @severity_filter, @search_query)}>
+    <.event_row event={event} />
+  </div>
+  <div :if={filtered_events(@events, @severity_filter, @search_query) == []}
+       style="text-align:center;padding:40px;color:var(--text-muted);">
+    이벤트가 없습니다.
+  </div>
+</div>
