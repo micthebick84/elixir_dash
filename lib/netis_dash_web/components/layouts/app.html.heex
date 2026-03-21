@@ -1,0 +1,20 @@
+<nav class="nav-bar">
+  <div class="nav-tabs">
+    <.link navigate={~p"/dashboard"} class={"nav-tab #{if assigns[:current_path] in ["/dashboard", "/"], do: "active"}"}>
+      NMS
+    </.link>
+    <.link navigate={~p"/events"} class={"nav-tab #{if assigns[:current_path] == "/events", do: "active"}"}>
+      Events
+    </.link>
+    <span class="nav-tab" style="opacity:0.4">FMS</span>
+    <span class="nav-tab" style="opacity:0.4">SMS</span>
+    <span class="nav-tab" style="opacity:0.4">IPT</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span class="live-indicator">LIVE</span>
+  </div>
+</nav>
+<main>
+  <.flash_group flash={@flash} />
+  <%= @inner_content %>
+</main>

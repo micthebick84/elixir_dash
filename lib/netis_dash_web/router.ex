@@ -17,7 +17,10 @@ defmodule NetisDashWeb.Router do
   scope "/", NetisDashWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live "/", DashboardLive, :index
+    live "/dashboard", DashboardLive, :index
+    live "/events", EventStreamLive, :index
+    live "/device/:id", DeviceDetailLive, :show
   end
 
   # Other scopes may use custom stacks.

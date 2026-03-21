@@ -102,4 +102,168 @@
 /* Make LiveView wrapper divs transparent for layout */
 [data-phx-session], [data-phx-teleported-src] { display: contents }
 
-/* This file is for your main application CSS */
+/* Dark theme variables */
+:root {
+  --bg-primary: #1a1b2e;
+  --bg-secondary: #1e2040;
+  --bg-nav: #12132a;
+  --border: #2a2b4a;
+  --text-primary: #ffffff;
+  --text-secondary: #ccc;
+  --text-muted: #8b8fa3;
+  --accent: #4a9eff;
+  --success: #51cf66;
+  --warning: #ffd43b;
+  --danger: #ff6b6b;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+}
+
+/* Navigation */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--bg-nav);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-tabs { display: flex; gap: 16px; }
+
+.nav-tab {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding-bottom: 4px;
+  font-size: 14px;
+}
+
+.nav-tab.active {
+  color: var(--accent);
+  font-weight: bold;
+  border-bottom: 2px solid var(--accent);
+}
+
+.live-indicator {
+  background: var(--danger);
+  color: white;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* Cards */
+.stat-cards { display: flex; gap: 10px; padding: 16px; flex-wrap: wrap; }
+
+.stat-card {
+  flex: 1;
+  min-width: 100px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.stat-card-label { color: var(--text-muted); font-size: 11px; }
+.stat-card-value { font-size: 24px; font-weight: bold; margin-top: 4px; }
+
+.stat-card--success { border-left: 3px solid var(--success); }
+.stat-card--warning { border-left: 3px solid var(--warning); }
+.stat-card--danger { border-left: 3px solid var(--danger); }
+
+/* Tables */
+.top-n-panel {
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.top-n-header {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-n-header h3 { color: white; font-size: 13px; font-weight: bold; margin: 0; }
+
+.top-n-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.top-n-row:last-child { border-bottom: none; }
+
+/* Event rows */
+.event-row {
+  display: flex;
+  padding: 8px;
+  font-size: 12px;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.event-row--critical { background: rgba(255, 107, 107, 0.08); }
+
+.severity-badge { width: 70px; font-weight: bold; }
+.severity--critical { color: var(--danger); }
+.severity--warning { color: var(--warning); }
+.severity--info { color: var(--success); }
+
+/* Gauge */
+.gauge-card {
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.gauge-label { color: var(--text-muted); font-size: 11px; margin-bottom: 6px; }
+
+/* Filter bar */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--bg-nav);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-btn {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  cursor: pointer;
+  border: none;
+}
+
+.filter-btn.active { background: var(--danger); color: white; }
+.filter-btn:not(.active) { background: var(--border); color: var(--text-muted); }
+
+.search-input {
+  flex: 1;
+  min-width: 150px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Layout helpers */
+.grid-3 { display: flex; gap: 12px; padding: 0 16px 16px; flex-wrap: wrap; }
+.grid-3 > * { flex: 1; min-width: 220px; }
+
+.grid-4 { display: flex; gap: 12px; padding: 16px; flex-wrap: wrap; }
+.grid-4 > * { flex: 1; min-width: 120px; }
