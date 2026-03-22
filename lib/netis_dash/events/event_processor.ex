@@ -52,11 +52,22 @@ defmodule NetisDash.Events.EventProcessor do
   defp build_message("device_down", device_id, _),
     do: "#{device_id} 통신 불가"
 
+  defp build_message("traffic_update", device_id, %{"traffic_in" => tin, "traffic_out" => tout}),
+    do: "#{device_id} Traffic IN:#{format_bytes(tin)} OUT:#{format_bytes(tout)}"
+
   defp build_message("interface_change", device_id, data),
     do: "#{device_id} 인터페이스 상태 변경: #{Map.get(data, "detail", "")}"
 
   defp build_message(type, device_id, _),
     do: "#{device_id}: #{type}"
+
+  defp format_bytes(bytes) when is_integer(bytes) and bytes >= 1_000_000_000,
+    do: "#{Float.round(bytes / 1_000_000_000, 1)}GB"
+  defp format_bytes(bytes) when is_integer(bytes) and bytes >= 1_000_000,
+    do: "#{Float.round(bytes / 1_000_000, 1)}MB"
+  defp format_bytes(bytes) when is_integer(bytes),
+    do: "#{bytes}B"
+  defp format_bytes(_), do: "N/A"
 
   defp parse_timestamp(nil), do: DateTime.utc_now()
 
