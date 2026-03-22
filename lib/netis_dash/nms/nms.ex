@@ -73,6 +73,12 @@ defmodule NetisDash.Nms do
     |> Enum.take(limit)
   end
 
+  def list_collectible_devices do
+    Device
+    |> where([d], d.collect_enabled == true)
+    |> Repo.all()
+  end
+
   def get_device(device_id) do
     case Repo.get(Device, device_id) do
       nil ->

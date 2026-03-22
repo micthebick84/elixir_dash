@@ -67,4 +67,17 @@ defmodule NetisDash.NmsTest do
   test "get_device returns error for nonexistent device" do
     assert {:error, :not_found} = Nms.get_device("NOPE")
   end
+
+  test "list_collectible_devices returns only enabled devices" do
+    collectible = Nms.list_collectible_devices()
+    assert length(collectible) == 2
+
+    Repo.get!(Device, "SW-CORE-01")
+    |> Device.changeset(%{collect_enabled: false})
+    |> Repo.update!()
+
+    collectible = Nms.list_collectible_devices()
+    assert length(collectible) == 1
+    assert hd(collectible).id == "RT-DIST-15"
+  end
 end

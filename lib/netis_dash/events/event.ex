@@ -18,6 +18,6 @@ defmodule NetisDash.Events.Event do
     event
     |> cast(attrs, [:device_id, :type, :severity, :message, :data, :occurred_at])
     |> validate_required([:type, :severity, :occurred_at])
-    |> validate_inclusion(:severity, ["critical", "warning", "info"])
+    |> validate_inclusion(:severity, ["critical", "warning", "info", "normal"])
   end
 end

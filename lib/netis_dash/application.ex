@@ -20,9 +20,14 @@ defmodule NetisDash.Application do
 
     pipeline_child = if pipeline_enabled, do: [NetisDash.Pipeline.EventPipeline], else: []
 
+    collector_config = Application.get_env(:netis_dash, NetisDash.Collector, [])
+    collector_enabled = Keyword.get(collector_config, :enabled, true)
+    collector_child = if collector_enabled, do: [NetisDash.Collector.Supervisor], else: []
+
     children =
       base_children ++
       pipeline_child ++
+      collector_child ++
       [
         # Start to serve requests, typically the last entry
         NetisDashWeb.Endpoint

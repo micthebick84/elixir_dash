@@ -31,3 +31,6 @@ config :logger, level: :info
 
 # Runtime production configuration, including reading
 # of environment variables, is done on config/runtime.exs.
+
+# SNMP adapter — switch to Real when physical devices are available
+config :netis_dash, :snmp_adapter, NetisDash.Collector.SNMP.Mock
