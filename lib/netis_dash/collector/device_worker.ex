@@ -102,6 +102,11 @@ defmodule NetisDash.Collector.DeviceWorker do
     {:noreply, state}
   end
 
+  defp do_collect(%{adapter: NetisDash.Collector.SNMP.Mock} = state) do
+    # Mock 모드: ping 건너뛰고 바로 SNMP 폴링 (dev 환경에서 seed IP는 접근 불가)
+    handle_ping_success(state)
+  end
+
   defp do_collect(%{device: device} = state) do
     case Ping.ping(device.ip_address) do
       :ok ->
