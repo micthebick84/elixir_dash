@@ -136,7 +136,7 @@ defmodule NetisDash.Collector.DeviceWorker do
   defp handle_ping_failure(%{device: device, max_failures: max} = state) do
     failures = state.ping_failures + 1
 
-    if failures >= max do
+    if failures == max do
       msg = build_device_down_message(device.id, failures)
       json = Publisher.build_message(msg.device_id, msg.type, msg.severity, msg.data)
       Publisher.publish(json)
