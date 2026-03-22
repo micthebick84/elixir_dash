@@ -8,7 +8,8 @@ devices = [
   %{id: "SW-CORE-02", name: "Core Switch 02", ip_address: "192.168.1.2", model: "Catalyst 9500", device_type: "switch"},
   %{id: "RT-DIST-15", name: "Distribution Router 15", ip_address: "192.168.2.15", model: "ISR 4451", device_type: "router"},
   %{id: "FW-EDGE-03", name: "Edge Firewall 03", ip_address: "10.0.1.3", model: "FortiGate 600E", device_type: "firewall"},
-  %{id: "SW-ACC-22", name: "Access Switch 22", ip_address: "192.168.10.22", model: "Catalyst 2960", device_type: "switch"},
+  %{id: "SW-ACC-22", name: "Access Switch 22", ip_address: "192.168.10.22",
+    model: "Catalyst 2960", device_type: "switch", collect_enabled: false},
 ]
 
 for attrs <- devices do
