@@ -60,6 +60,19 @@ config :logger, :default_formatter,
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
 
+# Collector Agent configuration
+config :netis_dash, NetisDash.Collector,
+  enabled: true,
+  poll_interval: 60_000,
+  sync_interval: 300_000,
+  ping_timeout: 3_000,
+  snmp_timeout: 5_000,
+  max_consecutive_failures: 3,
+  thresholds: %{
+    cpu: %{warning: 70, critical: 90},
+    memory: %{warning: 75, critical: 90}
+  }
+
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.
 import_config "#{config_env()}.exs"

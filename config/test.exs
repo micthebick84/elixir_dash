@@ -31,6 +31,10 @@ config :swoosh, :api_client, false
 config :netis_dash, NetisDash.Pipeline.EventPipeline,
   enabled: false
 
+# Disable Collector in test environment
+config :netis_dash, NetisDash.Collector, enabled: false
+config :netis_dash, :snmp_adapter, NetisDash.Collector.SNMP.Mock
+
 # Print only warnings and errors during test
 config :logger, level: :warning
 
